@@ -41,7 +41,6 @@ sap.ui.define([
             var appId = this.getOwnerComponent().getManifestEntry("/sap.app/id");
             var appPath = appId.replaceAll(".", "/");
             this.appModulePath = jQuery.sap.getModulePath(appPath);
-
             this.getPalletsList();
         },
 
@@ -109,6 +108,11 @@ sap.ui.define([
                     that.getView().byId("total").setText(openPallet.value.length);
                     that.getView().byId("frozen").setText(frozenCount);
                     that.getView().byId("fresh").setText(freshCount);
+                    var oInput = that.byId("inPalletID");
+                    // A short delay ensures page transition animations have completed
+                    setTimeout(function () {
+                        oInput.focus();
+                    }, 300);
                 },
                 error: function (jqXHR, textStatus, errorThrown) {
                     BusyIndicator.hide();
